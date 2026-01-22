@@ -1,0 +1,31 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  name: frontend-deployment
+  namespace: cicd-project
+spec:
+  replicas: 1
+  selector:
+    app: frontend-dc
+  template:
+    metadata:
+      labels:
+        app: frontend-dc
+    spec:
+      containers:
+      - name: frontend-container
+        image: "web-app-frontend-image:latest"
+        imagePullPolicy: Always
+        env:
+          - name: REACT_APP_API_URL
+            value: https://<backend route host>/api
+  triggers:
+  - type: ImageChange
+    imageChangeParams:
+      automatic: true
+      containerNames:
+      - frontend-container
+      from:
+        kind: ImageStreamTag
+        name: web-app-frontend-image:latest
+  - type: ConfigChange

@@ -1,0 +1,30 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: frontend-build
+  namespace: cicd-project  # Your OpenShift project
+spec:
+  source:
+    type: Git
+    git:
+      uri: "http:/<gitlab uri>/root/openshift-project"
+      ref: "frontend"
+    contextDir: "frontend"  # Subpath to the Dockerfile
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: "Dockerfile"
+  output:
+    to:
+      kind: ImageStreamTag
+      name: "web-app-frontend-image:latest"
+  triggers:
+    - type: GitLab
+      gitlab:
+        secretReference:
+         name: "gitlab-frontend-secret"
+        events:
+          - push  # Trigger on push events
+
+
+

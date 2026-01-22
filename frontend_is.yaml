@@ -1,0 +1,14 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: web-app-frontend-image
+  namespace: cicd-project   # The OpenShift project (namespace) where the ImageStream will be created
+spec:
+  tags:
+    - name: latest
+      from:
+        kind: DockerImage
+        name: mosama25/nti-web-app:latest  # The Docker image from the public repository (e.g., Docker Hub)
+      referencePolicy:
+        type: Source
+        

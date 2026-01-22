@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+  namespace: cicd-project
+  labels:
+    app: backend-dc
+spec:
+  type: ClusterIP
+  selector:
+    app: backend-dc
+  ports:
+    - protocol: TCP
+      port: 3001               # Service port
+      targetPort: 3001        # Target port on the pod

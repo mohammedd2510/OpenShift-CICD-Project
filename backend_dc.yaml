@@ -1,0 +1,28 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  name: backend-deployment
+  namespace: cicd-project
+spec:
+  replicas: 1
+  selector:
+    app: backend-dc
+  template:
+    metadata:
+      labels:
+        app: backend-dc
+    spec:
+      containers:
+      - name: backend-container
+        image: "web-app-backend-image:latest"
+        imagePullPolicy: Always
+  triggers:
+  - type: ImageChange
+    imageChangeParams:
+      automatic: true
+      containerNames:
+      - backend-container
+      from:
+        kind: ImageStreamTag
+        name: web-app-backend-image:latest
+  - type: ConfigChange

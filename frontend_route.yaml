@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: frontend-route
+  namespace: cicd-project
+spec:
+ host: <frontend host>
+ to:
+    kind: Service
+    name: frontend-svc
+ port:
+    targetPort: 3000
+ tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+ wildcardPolicy: None
+  

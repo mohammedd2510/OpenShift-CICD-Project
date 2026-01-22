@@ -1,0 +1,11 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: web-app-backend-image
+  namespace: cicd-project   # The OpenShift project (namespace) where the ImageStream will be created
+spec:
+  tags:
+    - name: latest
+      referencePolicy:
+        type: Source
+        
